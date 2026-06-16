@@ -1,0 +1,530 @@
+/* --- НЕГІЗГІ СТИЛЬДЕР (ОСНОВНЫЕ СТИЛИ) --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fcfaf6; /* Жұмсақ бежевый / Айвори фон */
+    color: #3a3530; /* Талғампаз қара-қоңыр мәтін */
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px; /* Смартфондарға ыңғайлы Mobile-first ені */
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.section-padding {
+    padding: 60px 0;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #8d7544; /* Алтын түстес акцент */
+    margin-bottom: 30px;
+}
+
+/* --- МУЗЫКАЛЫҚ БАТЫРМА (КНОПКА МУЗЫКИ) --- */
+.music-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #8d7544;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(141, 117, 68, 0.3);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.music-button.playing {
+    animation: pulse 2s infinite;
+    background-color: #bfa169;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(141, 117, 68, 0.5); }
+    70% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(141, 117, 68, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(141, 117, 68, 0); }
+}
+
+/* --- БАСТЫ БЕТ (HERO SECTION) --- */
+.hero-section {
+    min-height: 100vh;
+    background: linear-gradient(rgba(252, 250, 246, 0.85), rgba(252, 250, 246, 0.95)), url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    border-bottom: 1px solid #eae1d4;
+}
+
+.greeting-text {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: #6e655c;
+    margin-bottom: 30px;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+/* Неке жүзіктерінің анимациясы (Анимация колец) */
+.rings-container {
+    margin: 20px auto 30px;
+    width: 150px;
+}
+
+.wedding-rings {
+    width: 100%;
+    height: auto;
+}
+
+.ring {
+    fill: none;
+    stroke: #bfa169;
+    stroke-width: 4;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: drawRing 3s forwards ease-in-out;
+}
+
+.ring-right {
+    animation-delay: 0.5s;
+}
+
+@keyframes drawRing {
+    to { stroke-dashoffset: 0; }
+}
+
+.couple-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #3a3530;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.and-sign {
+    font-size: 2rem;
+    color: #8d7544;
+}
+
+.wedding-title {
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8d7544;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.arrow-down {
+    margin-top: 40px;
+    animation: bounce 2s infinite;
+    color: #bfa169;
+    font-size: 1.2rem;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* --- НЕГІЗГІ МӘТІН (MAIN INVITATION) --- */
+.main-invitation {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eae1d4;
+}
+
+.invitation-paragraph {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 2;
+    color: #4a423a;
+    font-style: italic;
+}
+
+.divider {
+    margin: 30px 0;
+    color: #bfa169;
+    letter-spacing: 5px;
+}
+
+.hosts-text {
+    font-size: 1rem;
+    color: #7a7065;
+}
+
+.hosts-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #3a3530;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+/* --- КЕРІ САНАҚ (COUNTDOWN) --- */
+.countdown-section {
+    background-color: #f7f3eb;
+}
+
+.timer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.timer-item {
+    background-color: #ffffff;
+    padding: 15px 5px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    border: 1px solid #eae1d4;
+}
+
+.timer-number {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #8d7544;
+}
+
+.timer-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #7a7065;
+}
+
+/* --- КҮНТІЗБЕ (CALENDAR) --- */
+.calendar-section {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eae1d4;
+}
+
+.calendar-month-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #3a3530;
+    margin-bottom: 20px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.calendar-day-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8b8074;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eae1d4;
+}
+
+.bg-weekend {
+    color: #b88d8d;
+}
+
+.calendar-date {
+    font-size: 0.95rem;
+    padding: 8px 0;
+    color: #4a423a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.weekend {
+    color: #b88d8d;
+}
+
+/* Той болатын күннің алтын жүзік стилі */
+.calendar-date.today-wedding {
+    background-color: #8d7544;
+    color: #ffffff !important;
+    font-weight: 600;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 0 3px rgba(141, 117, 68, 0.2);
+    animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(141, 117, 68, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(141, 117, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(141, 117, 68, 0); }
+}
+
+/* --- ОРНАЛАСҚАН ЖЕРІ (LOCATION) --- */
+.location-section {
+    background-color: #fcfaf6;
+}
+
+.location-info p {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.location-info i {
+    color: #8d7544;
+    margin-right: 8px;
+}
+
+.date-highlight {
+    font-weight: 600;
+    color: #3a3530;
+}
+
+.restaurant-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem !important;
+    color: #8d7544;
+    font-weight: 600;
+}
+
+.address-text {
+    color: #6e655c;
+    font-size: 0.95rem !important;
+}
+
+.map-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background-color: #ffffff;
+    color: #8d7544;
+    border: 1px solid #8d7544;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.map-button:hover {
+    background-color: #8d7544;
+    color: #ffffff;
+}
+
+/* --- САУАЛНАМА / RSVP --- */
+.rsvp-section {
+    background-color: #ffffff;
+    border-top: 1px solid #eae1d4;
+}
+
+.rsvp-subtitle {
+    font-size: 0.9rem;
+    color: #6e655c;
+    margin-bottom: 30px;
+}
+
+.rsvp-form {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4a423a;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #eae1d4;
+    background-color: #fcfaf6;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #3a3530;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus {
+    border-color: #8d7544;
+}
+
+/* Радио батырмаларды стилизациялау */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.radio-label {
+    display: flex !important;
+    align-items: center;
+    font-weight: 400 !important;
+    cursor: pointer;
+    font-size: 0.95rem !important;
+    position: relative;
+}
+
+.radio-label input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.custom-radio {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #eae1d4;
+    border-radius: 50%;
+    margin-right: 12px;
+    display: inline-block;
+    position: relative;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.radio-label input:checked ~ .custom-radio {
+    border-color: #8d7544;
+}
+
+.radio-label input:checked ~ .custom-radio::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #8d7544;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #8d7544;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(141, 117, 68, 0.2);
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    background-color: #735f36;
+}
+
+/* --- ТӨМЕНГІ БӨЛІМ (FOOTER) --- */
+.footer {
+    padding: 40px 0;
+    background-color: #f7f3eb;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #6e655c;
+    border-top: 1px solid #eae1d4;
+}
+
+/* --- МОДАЛЬДІ ТЕРЕЗЕ (МОДАЛЬНОЕ ОКНО) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(58, 53, 48, 0.6);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #8b8074;
+}
+
+.modal-icon {
+    font-size: 3rem;
+    color: #c94a4a;
+    margin-bottom: 15px;
+}
+
+.modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #3a3530;
+}
+
+.modal p {
+    color: #6e655c;
+    font-size: 1rem;
+}
+
+/* Анимация плавного появления блоков */
+.animate-fade-in {
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

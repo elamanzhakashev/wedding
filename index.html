@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Еламан & Гүлназ - Үйлену тойына шақыру</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="music-btn" class="music-button" aria-label="Music">
+        <i id="music-icon" class="fas fa-music"></i>
+    </button>
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <div class="wrapper">
+        <header class="hero-section">
+            <div class="container animate-fade-in">
+                <p class="greeting-text">Құрметті Ағайын-туыс, бауырлар, нағашы-жиен, бөлелер, құда-жекжат, дос-жарандар мен ұжымдастар!</p>
+                
+                <div class="rings-container">
+                    <svg class="wedding-rings" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="ring ring-left" cx="75" cy="60" r="45" />
+                        <circle class="ring ring-right" cx="125" cy="60" r="45" />
+                    </svg>
+                </div>
+
+                <h1 class="couple-names">Еламан <br><span class="and-sign">&</span><br> Гүлназ</h1>
+                <p class="wedding-title">Үйлену тойына шақыру</p>
+                <div class="arrow-down">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="main-invitation">
+            <div class="container section-padding">
+                <p class="invitation-paragraph">
+                    Сіз(дер)ді баламыз <strong>Еламанмен</strong> келініміз <strong>Гүлназдың</strong> шаңырақ көтеру тойының сыйлы қонағы болуға шақырамыз!
+                </p>
+                <div class="divider">✦ ✦ ✦</div>
+                <p class="hosts-text">Той иелері:<br><span class="hosts-names">Бауыржан — Тамара</span></p>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <div class="container section-padding">
+                <h2 class="section-title">Тойға дейін қалды:</h2>
+                <div id="countdown-timer" class="timer-grid">
+                    <div class="timer-item">
+                        <span id="days" class="timer-number">00</span>
+                        <span class="timer-label">Күн</span>
+                    </div>
+                    <div class="timer-item">
+                        <span id="hours" class="timer-number">00</span>
+                        <span class="timer-label">Сағат</span>
+                    </div>
+                    <div class="timer-item">
+                        <span id="minutes" class="timer-number">00</span>
+                        <span class="timer-label">Минут</span>
+                    </div>
+                    <div class="timer-item">
+                        <span id="seconds" class="timer-number">00</span>
+                        <span class="timer-label">Секунд</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="calendar-section">
+            <div class="container section-padding">
+                <h3 class="calendar-month-title">Тамыз 2026</h3>
+                <div class="calendar-grid">
+                    <div class="calendar-day-name">Дс</div>
+                    <div class="calendar-day-name">Сс</div>
+                    <div class="calendar-day-name">Ср</div>
+                    <div class="calendar-day-name">Бс</div>
+                    <div class="calendar-day-name">Жм</div>
+                    <div class="calendar-day-name bg-weekend">Сб</div>
+                    <div class="calendar-day-name bg-weekend">Жк</div>
+                    
+                    <div></div><div></div><div></div><div></div><div></div>
+                    
+                    <div class="calendar-date weekend">1</div>
+                    <div class="calendar-date weekend">2</div>
+                    <div class="calendar-date">3</div>
+                    <div class="calendar-date">4</div>
+                    <div class="calendar-date">5</div>
+                    <div class="calendar-date">6</div>
+                    <div class="calendar-date">7</div>
+                    <div class="calendar-date weekend">8</div>
+                    <div class="calendar-date weekend">9</div>
+                    <div class="calendar-date">10</div>
+                    <div class="calendar-date">11</div>
+                    <div class="calendar-date">12</div>
+                    <div class="calendar-date">13</div>
+                    <div class="calendar-date">14</div>
+                    <div class="calendar-date weekend">15</div>
+                    <div class="calendar-date weekend">16</div>
+                    <div class="calendar-date">17</div>
+                    <div class="calendar-date">18</div>
+                    <div class="calendar-date">19</div>
+                    <div class="calendar-date">20</div>
+                    <div class="calendar-date">21</div>
+                    <div class="calendar-date weekend">22</div>
+                    <div class="calendar-date weekend">23</div>
+                    <div class="calendar-date">24</div>
+                    <div class="calendar-date">25</div>
+                    <div class="calendar-date">26</div>
+                    <div class="calendar-date">27</div>
+                    <div class="calendar-date">28</div>
+                    <div class="calendar-date today-wedding">29</div>
+                    <div class="calendar-date weekend">30</div>
+                    <div class="calendar-date">31</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-section">
+            <div class="container section-padding">
+                <h2 class="section-title">Уақыты мен мекен-жайы</h2>
+                <div class="location-info">
+                    <p class="date-highlight"><i class="far fa-calendar-alt"></i> 29 тамыз, сағат 18:00</p>
+                    <p class="restaurant-name"><i class="fas fa-hotel"></i> "Қазақстан" рестораны</p>
+                    <p class="address-text"><i class="fas fa-map-marker-alt"></i> Хромтау қ., Жеңіс даңғылы 6</p>
+                    
+                    <a href="https://2gis.kz/" target="_blank" class="map-button">
+                        <i class="fas fa-map-marked-alt"></i> 2ГИС картадан көру
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="rsvp-section">
+            <div class="container section-padding">
+                <h2 class="section-title">Тойға келетініңізді растауыңызды сұраймыз</h2>
+                <p class="rsvp-subtitle">Құрметті қонақ, төмендегі форманы толтырып, жауабыңызды жіберуіңізді өтінеміз:</p>
+                
+                <form id="rsvp-form" class="rsvp-form">
+                    <div class="form-group">
+                        <label for="guest-name">Аты-жөніңіз:</label>
+                        <input type="text" id="guest-name" name="guest_name" placeholder="Мысалы: Сәкен Ахметов" required>
+                    </div>
+
+                    <div class="form-group radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Тойға міндетті түрде келемін" checked>
+                            <span class="custom-radio"></span>
+                            Тойға міндетті түрде келемін
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Жұбайыммен бірге келемін">
+                            <span class="custom-radio"></span>
+                            Жұбайыммен бірге келемін
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Өкінішке орай, келе алмаймын">
+                            <span class="custom-radio"></span>
+                            Өкінішке орай, келе алмаймын
+                        </label>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-button">Жауапты жіберу</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Сіздерді тойда асыға күтеміз!</p>
+        </footer>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-icon"><i class="fas fa-heart"></i></div>
+            <h3>Рахмет!</h3>
+            <p>Сіздің жауабыңыз сәтті қабылданды!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
