@@ -1,18 +1,19 @@
-// --- 1. КЕРІ САНАҚ ТАЙМЕРІ (ОБРАТНЫЙ ОТСЧЕТ) ---
-// Той күні: 2026 жыл, Тамыздың 29-ы, сағат 18:00
+// --- 1. ТАЙМЕР ОБРАТНОГО ОТСЧЁТА ---
+// Дата свадьбы: 29 августа 2026 года, 18:00
 const weddingDate = new Date("August 29, 2026 18:00:00").getTime();
 
+// Запускаем интервал, который раз в секунду обновляет таймер
 const timerFunction = setInterval(function() {
     const now = new Date().getTime();
-    const distance = weddingDate - now;
+    const distance = weddingDate - now; // сколько миллисекунд осталось до свадьбы
 
-    // Күн, сағат, минут, секундтарды есептеу
+    // Переводим миллисекунды в дни, часы, минуты и секунды
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
     const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    // Экранға шығару
+    // Выводим значения на страницу (добавляем ведущий ноль, если число меньше 10)
     if (document.getElementById("days")) {
         document.getElementById("days").innerText = days < 10 ? "0" + days : days;
         document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
@@ -20,70 +21,89 @@ const timerFunction = setInterval(function() {
         document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
     }
 
-    // Егер уақыт өтіп кетсе
+    // Если время свадьбы уже прошло — останавливаем таймер и показываем сообщение
     if (distance < 0) {
         clearInterval(timerFunction);
-        document.getElementById("countdown-timer").innerHTML = "<p style='grid-column: span 4; font-family: "Playfair Display", serif; font-size: 1.2rem; color: #8d7544;'>Той басталды немесе өтіп кетті!</p>";
+        document.getElementById("countdown-timer").innerHTML = "<p style=\"grid-column: span 4; font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #8d7544;\">Той басталды немесе өтіп кетті!</p>";
     }
-}, 1000);
+}, 1000); // 1000 мс = 1 секунда
 
 
-// --- 2. МУЗЫКА ПЛЕЕРІ (УПРАВЛЕНИЕ МУЗЫКОЙ) ---
-const musicBtn = document.getElementById("music-btn");
-const musicIcon = document.getElementById("music-icon");
-const bgMusic = document.getElementById("bg-music");
+// --- 2. УПРАВЛЕНИЕ ФОНОВОЙ МУЗЫКОЙ ---
+const musicBtn = document.getElementById("music-btn");   // кнопка включения музыки
+const musicIcon = document.getElementById("music-icon"); // иконка на кнопке (нота / пауза)
+const bgMusic = document.getElementById("bg-music");     // сам аудио-элемент
 
+// Включаем музыку и обновляем вид кнопки (иконка "пауза")
+function playMusic() {
+    // play() возвращает Promise (браузер может заблокировать автозапуск без действия пользователя)
+    bgMusic.play().then(() => {
+        musicBtn.classList.add("playing");
+        musicIcon.classList.remove("fa-music");
+        musicIcon.classList.add("fa-pause");
+    }).catch(error => {
+        console.log("Не удалось воспроизвести музыку:", error);
+    });
+}
+
+// Ставим музыку на паузу и возвращаем иконку ноты
+function pauseMusic() {
+    bgMusic.pause();
+    musicBtn.classList.remove("playing");
+    musicIcon.classList.remove("fa-pause");
+    musicIcon.classList.add("fa-music");
+}
+
+// По клику на кнопку переключаем воспроизведение: играет -> пауза, и наоборот
 musicBtn.addEventListener("click", function() {
     if (bgMusic.paused) {
-        bgMusic.play().then(() => {
-            musicBtn.classList.add("playing");
-            musicIcon.classList.remove("fa-music");
-            musicIcon.classList.add("fa-pause");
-        }).catch(error => {
-            console.log("Музыка ойнату мүмкін болмады:", error);
-        });
+        playMusic();
     } else {
-        bgMusic.pause();
-        musicBtn.classList.remove("playing");
-        musicIcon.classList.remove("fa-pause");
-        musicIcon.classList.add("fa-music");
+        pauseMusic();
     }
 });
 
+// Автозапуск при первом действии пользователя на странице (клик или касание).
+// Браузеры блокируют звук до первого взаимодействия, поэтому ждём его.
+function startMusicOnFirstInteraction() {
+    if (bgMusic.paused) {
+        playMusic();
+    }
+    // Слушатели одноразовые — после первого срабатывания удаляем, чтобы не мешать кнопке
+    document.removeEventListener("click", startMusicOnFirstInteraction);
+    document.removeEventListener("touchstart", startMusicOnFirstInteraction);
+}
 
-// --- 3. RSVP ЖӘНЕ TELEGRAM-ҒА ЖІБЕРУ (ОПРОС И ТЕЛЕГРАМ) ---
-// ТӨМЕНДЕГІ ДЕРЕКТЕРДІ ӨЗ БОТЫҢЫЗДЫҢ МӘЛІМЕТТЕРІМЕН АУЫСТЫРЫҢЫЗ!
-const TELEGRAM_BOT_TOKEN = 'ЖАЗБАҢЫЗ_ТОКЕНДІ_ОСЫНДА'; // Мысалы: '123456789:ABCdefGhIJKlmNoPQ...'
-const TELEGRAM_CHAT_ID = 'ЖАЗБАҢЫЗ_ЧАТ_ID_ОСЫНДА';     // Мысалы: '-100123456789' немесе '987654321'
+document.addEventListener("click", startMusicOnFirstInteraction);
+document.addEventListener("touchstart", startMusicOnFirstInteraction);
 
-const rsvpForm = document.getElementById("rsvp-form");
-const modal = document.getElementById("success-modal");
-const closeModal = document.querySelector(".close-modal");
-const submitBtn = document.getElementById("submit-btn");
+
+// --- 3. ФОРМА RSVP И ОТПРАВКА В TELEGRAM ---
+// БЕЗОПАСНОСТЬ: токен бота хранится НЕ здесь, а на Cloudflare Worker (см. worker.js).
+// После установки воркера впишите его адрес в переменную ниже:
+const WORKER_URL = ''; // Например: 'https://wedding.example.workers.dev'
+
+const rsvpForm = document.getElementById("rsvp-form");        // сама форма
+const modal = document.getElementById("success-modal");      // окно "Спасибо!"
+const closeModal = document.querySelector(".close-modal");   // крестик закрытия окна
+const submitBtn = document.getElementById("submit-btn");     // кнопка отправки
 
 rsvpForm.addEventListener("submit", function(e) {
-    e.preventDefault(); // Форманың қайта жүктелуін блоктаймыз
+    e.preventDefault(); // отменяем стандартную перезагрузку страницы при отправке формы
 
+    // Считываем введённые гостем данные
     const guestName = document.getElementById("guest-name").value.trim();
     const attendanceOption = document.querySelector('input[name="attendance"]:checked').value;
 
-    if (!guestName) return;
+    if (!guestName) return; // без имени не отправляем
 
-    // Батырманы уақытша блоктаймыз
+    // Временно блокируем кнопку, чтобы не было повторных отправок
     submitBtn.disabled = true;
     submitBtn.innerText = "Жіберілуде...";
 
-    // Телеграмға жіберілетін мәтінді дайындау
-    const message = `🔔 *Тойға жаңа жауап келді!*
-
-👤 *Қонақ:* ${guestName}
-❓ *Жауап:* ${attendanceOption}`;
-
-    // Егер токен мен чат ID жазылмаған болса, тек тестілік модальді терезе көрсетіледі
-    if (TELEGRAM_BOT_TOKEN === 'ЖАЗБАҢЫЗ_ТОКЕНДІ_ОСЫНДА' || TELEGRAM_CHAT_ID === 'ЖАЗБАҢЫЗ_ЧАТ_ID_ОСЫНДА') {
-        console.log("Telegram баптаулары енгізілмеген. Форма нәтижесі:", { guestName, attendanceOption });
-        
-        // Модальді терезені ашу
+    // Если адрес воркера не указан — работаем в тестовом режиме: просто показываем окно "Спасибо"
+    if (!WORKER_URL) {
+        console.log("WORKER_URL не указан. Данные формы:", { guestName, attendanceOption });
         modal.style.display = "flex";
         rsvpForm.reset();
         submitBtn.disabled = false;
@@ -91,23 +111,18 @@ rsvpForm.addEventListener("submit", function(e) {
         return;
     }
 
-    // Telegram Bot API-ге запрос жіберу
-    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-    
-    fetch(url, {
+    // Отправляем данные на воркер (он, в свою очередь, перешлёт их в Telegram)
+    fetch(WORKER_URL, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: message,
-            parse_mode: 'Markdown'
+            guestName: guestName,
+            attendance: attendanceOption
         })
     })
     .then(response => {
         if (response.ok) {
-            // Модальді терезені ашу
+            // Успех — показываем окно благодарности и очищаем форму
             modal.style.display = "flex";
             rsvpForm.reset();
         } else {
@@ -115,20 +130,23 @@ rsvpForm.addEventListener("submit", function(e) {
         }
     })
     .catch(error => {
-        console.error("Қателік:", error);
+        // Ошибка сети (нет интернета и т.п.)
+        console.error("Ошибка:", error);
         alert("Желілік қателік. Жауап жіберілмеді.");
     })
     .finally(() => {
+        // В любом случае разблокируем кнопку обратно
         submitBtn.disabled = false;
         submitBtn.innerText = "Жауапты жіберу";
     });
 });
 
-// Модальді терезені жабу
+// Закрытие окна "Спасибо" по клику на крестик
 closeModal.addEventListener("click", function() {
     modal.style.display = "none";
 });
 
+// Закрытие окна по клику на тёмную область вокруг него
 window.addEventListener("click", function(e) {
     if (e.target === modal) {
         modal.style.display = "none";
