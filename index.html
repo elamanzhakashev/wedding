@@ -1,27 +1,39 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
+    <!-- Кодировка и адаптация под ширину экрана (мобильные устройства) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Еламан & Гүлназ - Үйлену тойына шақыру</title>
+
+    <!-- Подключение шрифтов Google Fonts (Montserrat и Playfair Display) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome — библиотека иконок (музыка, календарь, метка на карте и т.д.) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Наши собственные стили -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Плавающая кнопка управления музыкой (логика — в script.js) -->
     <button id="music-btn" class="music-button" aria-label="Music">
         <i id="music-icon" class="fas fa-music"></i>
     </button>
+    <!-- Фоновая музыка. loop = играет по кругу. Файл music.mp3 лежит рядом -->
     <audio id="bg-music" src="music.mp3" loop></audio>
 
     <div class="wrapper">
+
+        <!-- ===== ШАПКА: приветствие и имена молодожёнов ===== -->
         <header class="hero-section">
             <div class="container animate-fade-in">
                 <p class="greeting-text">Құрметті Ағайын-туыс, бауырлар, нағашы-жиен, бөлелер, құда-жекжат, дос-жарандар мен ұжымдастар!</p>
-                
+
+                <!-- Декоративные обручальные кольца (нарисованы через SVG) -->
                 <div class="rings-container">
                     <svg class="wedding-rings" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
                         <circle class="ring ring-left" cx="75" cy="60" r="45" />
@@ -31,22 +43,27 @@
 
                 <h1 class="couple-names">Еламан <br><span class="and-sign">&</span><br> Гүлназ</h1>
                 <p class="wedding-title">Үйлену тойына шақыру</p>
+                <!-- Стрелка вниз — подсказка, что страницу можно прокручивать -->
                 <div class="arrow-down">
                     <i class="fas fa-chevron-down"></i>
                 </div>
             </div>
         </header>
 
+        <!-- ===== ОСНОВНОЙ ТЕКСТ ПРИГЛАШЕНИЯ ===== -->
         <section class="main-invitation">
             <div class="container section-padding">
                 <p class="invitation-paragraph">
                     Сіз(дер)ді баламыз <strong>Еламанмен</strong> келініміз <strong>Гүлназдың</strong> шаңырақ көтеру тойының сыйлы қонағы болуға шақырамыз!
                 </p>
                 <div class="divider">✦ ✦ ✦</div>
+                <!-- Хозяева торжества (родители) -->
                 <p class="hosts-text">Той иелері:<br><span class="hosts-names">Бауыржан — Тамара</span></p>
             </div>
         </section>
 
+        <!-- ===== ТАЙМЕР ОБРАТНОГО ОТСЧЁТА ===== -->
+        <!-- Числа сюда подставляет script.js, обновляя их каждую секунду -->
         <section class="countdown-section">
             <div class="container section-padding">
                 <h2 class="section-title">Тойға дейін қалды:</h2>
@@ -71,10 +88,12 @@
             </div>
         </section>
 
+        <!-- ===== КАЛЕНДАРЬ (август 2026), дата свадьбы выделена классом today-wedding ===== -->
         <section class="calendar-section">
             <div class="container section-padding">
                 <h3 class="calendar-month-title">Тамыз 2026</h3>
                 <div class="calendar-grid">
+                    <!-- Названия дней недели (Пн–Вс), выходные помечены классом bg-weekend -->
                     <div class="calendar-day-name">Дс</div>
                     <div class="calendar-day-name">Сс</div>
                     <div class="calendar-day-name">Ср</div>
@@ -82,9 +101,11 @@
                     <div class="calendar-day-name">Жм</div>
                     <div class="calendar-day-name bg-weekend">Сб</div>
                     <div class="calendar-day-name bg-weekend">Жк</div>
-                    
+
+                    <!-- Пустые ячейки в начале месяца (август 2026 начинается с субботы) -->
                     <div></div><div></div><div></div><div></div><div></div>
-                    
+
+                    <!-- Числа месяца. weekend — выходной, today-wedding — день свадьбы (29) -->
                     <div class="calendar-date weekend">1</div>
                     <div class="calendar-date weekend">2</div>
                     <div class="calendar-date">3</div>
@@ -120,6 +141,7 @@
             </div>
         </section>
 
+        <!-- ===== ВРЕМЯ И МЕСТО ПРОВЕДЕНИЯ ===== -->
         <section class="location-section">
             <div class="container section-padding">
                 <h2 class="section-title">Уақыты мен мекен-жайы</h2>
@@ -127,7 +149,8 @@
                     <p class="date-highlight"><i class="far fa-calendar-alt"></i> 29 тамыз, сағат 18:00</p>
                     <p class="restaurant-name"><i class="fas fa-hotel"></i> "Қазақстан" рестораны</p>
                     <p class="address-text"><i class="fas fa-map-marker-alt"></i> Хромтау қ., Жеңіс даңғылы 6</p>
-                    
+
+                    <!-- Кнопка-ссылка на карту 2ГИС (замените на точную ссылку места) -->
                     <a href="https://2gis.kz/" target="_blank" class="map-button">
                         <i class="fas fa-map-marked-alt"></i> 2ГИС картадан көру
                     </a>
@@ -135,17 +158,21 @@
             </div>
         </section>
 
+        <!-- ===== ФОРМА RSVP (подтверждение присутствия) ===== -->
+        <!-- Обработка отправки и пересылка в Telegram — в script.js -->
         <section class="rsvp-section">
             <div class="container section-padding">
                 <h2 class="section-title">Тойға келетініңізді растауыңызды сұраймыз</h2>
                 <p class="rsvp-subtitle">Құрметті қонақ, төмендегі форманы толтырып, жауабыңызды жіберуіңізді өтінеміз:</p>
-                
+
                 <form id="rsvp-form" class="rsvp-form">
+                    <!-- Поле для имени гостя (обязательное) -->
                     <div class="form-group">
                         <label for="guest-name">Аты-жөніңіз:</label>
                         <input type="text" id="guest-name" name="guest_name" placeholder="Мысалы: Сәкен Ахметов" required>
                     </div>
 
+                    <!-- Варианты ответа (радиокнопки): по умолчанию выбран первый -->
                     <div class="form-group radio-group">
                         <label class="radio-label">
                             <input type="radio" name="attendance" value="Тойға міндетті түрде келемін" checked>
@@ -169,11 +196,13 @@
             </div>
         </section>
 
+        <!-- ===== ПОДВАЛ ===== -->
         <footer class="footer">
             <p>Сіздерді тойда асыға күтеміз!</p>
         </footer>
     </div>
 
+    <!-- Всплывающее окно "Спасибо" — показывается после успешной отправки формы (через script.js) -->
     <div id="success-modal" class="modal">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
@@ -183,6 +212,7 @@
         </div>
     </div>
 
+    <!-- Подключение скрипта: таймер, музыка, отправка формы -->
     <script src="script.js"></script>
 </body>
 </html>
